@@ -1,0 +1,43 @@
+{
+  "run_id": "20261205T024129532637Z",
+  "pricing_method": "LiteLLM completion_cost",
+  "cost_basis": "Estimated standard provider rates",
+  "summary": {
+    "easy": {
+      "requests": 10,
+      "successful": 10,
+      "failed": 0,
+      "fallbacks": 0,
+      "mean_latency_s": 1.388254419993609,
+      "total_cost_usd": 6.275e-05,
+      "mean_cost_usd": 6.274999999999999e-06,
+      "sentiment_accuracy": 1.0
+    },
+    "hard": {
+      "requests": 10,
+      "successful": 10,
+      "failed": 0,
+      "fallbacks": 0,
+      "mean_latency_s": 5.094845050002914,
+      "total_cost_usd": 0.02488575,
+      "mean_cost_usd": 0.0024885750000000002,
+      "sentiment_accuracy": null
+    },
+    "baseline": {
+      "requests": 10,
+      "successful": 10,
+      "failed": 0,
+      "fallbacks": 0,
+      "mean_latency_s": 5.818895500013605,
+      "total_cost_usd": 0.00590325,
+      "mean_cost_usd": 0.0005903249999999999,
+      "sentiment_accuracy": 1.0
+    },
+    "comparison": {
+      "routed_cost_usd": 0.024948500000000002,
+      "always_strong_cost_usd": 0.030789,
+      "savings_usd": 0.0058404999999999985,
+      "savings_percent": 18.969437136639698
+    }
+  }
+}

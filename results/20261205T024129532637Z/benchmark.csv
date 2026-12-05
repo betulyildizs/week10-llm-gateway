@@ -1,0 +1,163 @@
+﻿group,case_id,status,requested_model,actual_model,fallback_used,latency_s,prompt_tokens,completion_tokens,total_tokens,cost_usd,cost_complete,sentiment_correct,input,expected,output,error
+easy,easy-01,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,1.3957278999732807,17,1,18,5.75e-06,True,True,Absolutely loved this product!,positive,Positive,
+easy,easy-02,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,1.0020337000023574,20,1,21,6.5e-06,True,True,Terrible quality and a waste of money.,negative,Negative,
+easy,easy-03,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,1.5730877999449149,18,1,19,6e-06,True,True,The package arrived on Tuesday.,neutral,Neutral,
+easy,easy-04,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,1.3841413999907672,20,1,21,6.5e-06,True,True,Excellent service. I will order again.,positive,Positive,
+easy,easy-05,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,1.5182841999921948,19,1,20,6.2499999999999995e-06,True,True,It stopped working after one day.,negative,Negative,
+easy,easy-06,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,2.595126200001687,20,1,21,6.5e-06,True,True,The device is available in three colors.,neutral,Neutral,
+easy,easy-07,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,1.0267135000322014,19,1,20,6.2499999999999995e-06,True,True,Better than expected and very reliable.,positive,Positive,
+easy,easy-08,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,1.0316119999624789,18,1,19,6e-06,True,True,I regret buying this item.,negative,Negative,
+easy,easy-09,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,1.1728908000513911,21,1,22,6.75e-06,True,True,The box contains a cable and a manual.,neutral,Neutral,
+easy,easy-10,success,gemini/gemini-3.1-flash-lite,gemini/gemini-3.1-flash-lite,False,1.1829266999848187,19,1,20,6.2499999999999995e-06,True,True,Fantastic experience from start to finish.,positive,Positive,
+hard,hard-01,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,3.6683176000369713,37,580,617,0.0022027500000000003,True,,def avg(xs): return sum(xs) / len(xs),Division by zero for empty input; guard empty lists.,"**Bug:** 
+If the input sequence `xs` is empty, `len(xs)` evaluates to `0`, causing a `ZeroDivisionError`.
+
+**Fix:** 
+Check if the sequence contains elements before calculating the average, returning `0` (or `None`) if it is empty:
+
+```python
+def avg(xs):
+    return sum(xs) / len(xs) if xs else 0
+```",
+hard,hard-02,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,12.875407499959692,39,785,824,0.0029730000000000004,True,,for i in range(len(xs)+1): print(xs[i]),Off-by-one indexing; use range(len(xs)) or iteration.,"**The Bug:**
+Python uses 0-based indexing, so valid indices for a list `xs` are `0` through `len(xs) - 1`. Using `range(len(xs) + 1)` includes `len(xs)` as the final index. Attempting to access `xs[len(xs)]` raises an `IndexError: list index out of range`.
+
+**The Fix:**
+Iterate directly over the list's items (most Pythonic):
+```python
+for item in xs:
+    print(item)
+```
+
+Alternatively, fix the range boundary by removing `+1`:
+```python
+for i in range(len(xs)):
+    print(xs[i])
+```",
+hard,hard-03,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,4.050054900115356,42,631,673,0.0023977499999999997,True,,"def add(x, items=[]):
+    items.append(x)
+    return items",Mutable default argument; use None and initialize.,"**Bug:** 
+The function uses a mutable default argument (`items=[]`). In Python, default parameters are evaluated once when the function is defined, not per call. As a result, the same list instance is reused across multiple calls that omit `items`, unexpectedly persisting state between calls.
+
+**Fix:** 
+Use `None` as the default value and create a new list inside the function if `items` is not provided:
+
+```python
+def add(x, items=None):
+    if items is None:
+        items = []
+    items.append(x)
+    return items
+```",
+hard,hard-04,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,3.6112732000183314,36,560,596,0.002127,True,,"data = {'name':'Ada'}
+print(data['age'])",Missing dictionary key; use get or key validation.,"**Bug:** 
+The code raises a `KeyError` because it tries to access the key `'age'`, which does not exist in the `data` dictionary.
+
+**Fix:**
+Use the `.get()` method to safely access the key without raising an error (returns `None` or a default value if missing):
+
+```python
+data = {'name':'Ada'}
+print(data.get('age', 'N/A'))  # Prints: N/A
+```
+
+Alternatively, add the `'age'` key to the dictionary:
+
+```python
+data = {'name':'Ada', 'age': 36}
+print(data['age'])
+```",
+hard,hard-05,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,3.432460100040771,38,492,530,0.0018735000000000002,True,,"x = input('Number: ')
+print(x + 10)",String plus integer; convert and validate input.,"**Bug Explanation:**
+In Python, the `input()` function always returns a **string**. The code causes a `TypeError` because it tries to add an integer (`10`) to a string (`x`), which Python does not allow.
+
+**Fix:**
+Convert the input to an integer (or `float`) using `int()` before performing addition.
+
+**Fixed Code:**
+```python
+x = int(input('Number: '))
+print(x + 10)
+```",
+hard,hard-06,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,6.946800999925472,47,1039,1086,0.0039315,True,,"xs = [1,2,3,4]
+for x in xs:
+    xs.remove(x)",Mutating a list during iteration; iterate over a copy.,"### Bug Explanation
+Modifying a list while iterating over it alters the internal index pointer, causing elements to be skipped. 
+
+1. When `1` (index 0) is removed, `2` shifts to index 0.
+2. The next iteration checks index 1, which is now `3` (skipping `2`).
+3. As a result, only `1` and `3` are removed, leaving `xs = [2, 4]`.
+
+### Fix
+Iterate over a copy of the list so modifications don't affect the loop:
+
+```python
+xs = [1, 2, 3, 4]
+for x in xs.copy():
+    xs.remove(x)
+```
+
+*(Note: If you just want to empty the list, use `xs.clear()` instead.)*",
+hard,hard-07,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,3.5781906000338495,36,540,576,0.002052,True,,def factorial(n): return n * factorial(n-1),Missing base case; return 1 for zero and validate n.,"**Bug:** 
+The function lacks a **base case** to stop the recursion. It will continuously call `factorial(n-1)` into negative numbers, resulting in infinite recursion and a `RecursionError` (stack overflow).
+
+**Fix:** 
+Add a condition to return `1` when `n` is `0` or `1`:
+
+```python
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+```",
+hard,hard-08,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,3.231730700004846,37,418,455,0.0015952499999999999,True,,"f = open('data.txt')
+text = f.read()",Resource not closed; use a context manager.,"**Bug:** 
+The file is opened but never closed. Leaving file handles open can lead to resource leaks, unreleased file locks, or corrupted data. 
+
+**Fix:** 
+Use Python’s `with` statement (a context manager). It automatically closes the file when the block finishes executing, even if an error occurs.
+
+```python
+with open(""data.txt"") as f:
+    text = f.read()
+```",
+hard,hard-09,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,4.606941099977121,40,744,784,0.00282,True,,"a = [1,2]
+b = a
+b.append(3)",Aliasing if independent lists intended; use copy.,"**The Bug:** 
+`b = a` does not create a new list; it creates a reference (alias) to the existing list `a`. Mutating `b` with `b.append(3)` also modifies `a`, making both variables equal `[1, 2, 3]`.
+
+**The Fix:** 
+Create a copy of the list so `b` becomes an independent object. 
+
+```python
+a = [1, 2]
+b = a.copy()  # Or: b = a[:] or b = list(a)
+b.append(3)
+```
+
+Now `a` remains `[1, 2]` while `b` becomes `[1, 2, 3]`.",
+hard,hard-10,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,4.947273799916729,44,768,812,0.0029130000000000002,True,,"def divide(a,b):
+    try: return a/b
+    except: return 0",Broad exception hides failures; catch specific errors.,"**Bug:**
+The code uses a bare `except:`, which catches *all* exceptions—including `TypeError` (if non-numeric arguments are passed) and `KeyboardInterrupt` (preventing the user from stopping the program). This masks underlying bugs and unexpected behavior.
+
+**Suggested Fix:**
+Catch only specific exceptions like `ZeroDivisionError`:
+
+```python
+def divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return 0  # Or handle as needed
+```",
+baseline,baseline-01,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,2.9690756000345573,17,165,182,0.0006314999999999999,True,True,Absolutely loved this product!,positive,positive,
+baseline,baseline-02,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,3.451193500077352,20,155,175,0.00059625,True,True,Terrible quality and a waste of money.,negative,Negative,
+baseline,baseline-03,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,2.1220093000447378,18,168,186,0.0006434999999999999,True,True,The package arrived on Tuesday.,neutral,Neutral,
+baseline,baseline-04,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,1.485870199976489,20,133,153,0.00051375,True,True,Excellent service. I will order again.,positive,Positive,
+baseline,baseline-05,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,3.057611700030975,19,144,163,0.0005542500000000001,True,True,It stopped working after one day.,negative,Negative,
+baseline,baseline-06,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,9.601884300005622,20,169,189,0.00064875,True,True,The device is available in three colors.,neutral,neutral,
+baseline,baseline-07,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,10.097444600076415,19,168,187,0.00064425,True,True,Better than expected and very reliable.,positive,positive,
+baseline,baseline-08,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,10.4436299999943,18,119,137,0.00045975000000000003,True,True,I regret buying this item.,negative,Negative,
+baseline,baseline-09,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,6.353343399940059,21,180,201,0.00069075,True,True,The box contains a cable and a manual.,neutral,neutral,
+baseline,baseline-10,success,gemini/gemini-3.5-flash,gemini/gemini-3.5-flash,False,8.606892399955541,19,135,154,0.0005205,True,True,Fantastic experience from start to finish.,positive,Positive,

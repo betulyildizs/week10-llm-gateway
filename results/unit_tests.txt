@@ -1,0 +1,29 @@
+﻿python : test_cost_and_latency_recorded (test_gateway.GatewayTests.test_cost_and_latency_recorded) ... ok
+At line:1 char:1
++ python -m unittest test_gateway -v 2>&1 |
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_cost_and_l...ecorded) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_double_failure_no_loop (test_gateway.GatewayTests.test_double_failure_no_loop) ... ok
+test_easy_routing (test_gateway.GatewayTests.test_easy_routing) ... ok
+test_fallback_is_not_repeated (test_gateway.GatewayTests.test_fallback_is_not_repeated) ... ok
+test_hard_routing (test_gateway.GatewayTests.test_hard_routing) ... ok
+test_invalid_task (test_gateway.GatewayTests.test_invalid_task) ... ok
+test_pricing_error_does_not_repeat_request (test_gateway.GatewayTests.test_pricing_error_does_not_repeat_request) ... ok
+test_primary_error_fallback (test_gateway.GatewayTests.test_primary_error_fallback) ... ok
+test_timeout_fallback (test_gateway.GatewayTests.test_timeout_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.010s
+
+OK
+[easy] model=gemini/gemini-3.1-flash-lite latency=0.000s cost=$1e-05 fallback=False
+[gateway] gemini/gemini-3.5-flash failed: RuntimeError
+[gateway] gemini/gemini-3.5-flash-lite failed: RuntimeError
+[easy] model=gemini/gemini-3.1-flash-lite latency=0.000s cost=$1e-05 fallback=False
+[gateway] gemini/gemini-3.5-flash-lite failed: RuntimeError
+[hard] model=gemini/gemini-3.5-flash latency=0.000s cost=$1e-05 fallback=False
+[gateway] gemini/gemini-3.5-flash failed: RuntimeError
+[gateway] gemini/gemini-3.1-flash-lite failed: TimeoutError
+

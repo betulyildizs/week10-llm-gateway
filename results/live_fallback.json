@@ -1,0 +1,29 @@
+{
+  "test": "Live fallback verification",
+  "output": "OK",
+  "requested_model": "gemini/week10-nonexistent-model",
+  "actual_model": "gemini/gemini-3.5-flash-lite",
+  "fallback_used": true,
+  "latency_s": 7.354195000021718,
+  "prompt_tokens": 7,
+  "completion_tokens": 1,
+  "total_tokens": 8,
+  "cost_usd": 4.6e-06,
+  "cost_complete": false,
+  "status": "success",
+  "attempts": [
+    {
+      "model": "gemini/week10-nonexistent-model",
+      "status": "failed",
+      "error": "NotFoundError",
+      "latency_s": 0.8386131000006571,
+      "cost_usd": null
+    },
+    {
+      "model": "gemini/gemini-3.5-flash-lite",
+      "status": "success",
+      "latency_s": 6.515328100067563,
+      "cost_usd": 4.6e-06
+    }
+  ]
+}

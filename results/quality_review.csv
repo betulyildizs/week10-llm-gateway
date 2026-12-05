@@ -1,0 +1,11 @@
+﻿case_id,diagnosis,fix_completeness,review_notes
+hard-01,correct,complete,Handles empty input
+hard-02,correct,complete,Corrects the index boundary
+hard-03,correct,complete,Replaces mutable default with None
+hard-04,correct,complete,Handles missing dictionary key
+hard-05,correct,partial,Converts input but omits invalid input validation
+hard-06,correct,complete,Iterates over a copy
+hard-07,correct,partial,Adds base case but does not reject negative arguments
+hard-08,correct,complete,Uses a context manager
+hard-09,correct,complete,Creates an independent list
+hard-10,correct,complete,Replaces bare except with specific exception handling
